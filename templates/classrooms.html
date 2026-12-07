@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Classes{% endblock %}
+{% block content %}
+<h1>Classes</h1>
+{% if current_user.is_faculty() %}
+<section class="card"><h2>Create a class</h2><form method="post" action="{{ url_for('classroom.create_classroom') }}"><label>Name<input name="name" required></label><label>Subject<input name="subject" required></label><button>Create</button></form></section>
+{% endif %}
+{% if current_user.is_student() %}
+<section class="card"><h2>Join a class</h2><form method="post" action="{{ url_for('classroom.join_classroom') }}"><label>Join code<input name="join_code" required></label><button>Join</button></form></section>
+{% endif %}
+<div class="grid">{% for classroom in classrooms %}<article class="card"><h2>{{ classroom.name }}</h2><p>{{ classroom.subject }}</p>{% if classroom.join_code %}<span class="join-code-pill">{{ classroom.join_code }}</span>{% endif %}<div><a href="/attendance/{{ classroom.id }}/mark">Attendance</a></div></article>{% else %}<p>No classes found.</p>{% endfor %}</div>
+{% endblock %}

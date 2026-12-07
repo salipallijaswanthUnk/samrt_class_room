@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}My Attendance{% endblock %}
+{% block content %}
+<h1>My Attendance</h1><p>Overall: <strong>{{ pct }}%</strong></p><table><tr><th>Date</th><th>Status</th></tr>{% for record in records %}<tr><td>{{ record.date }}</td><td>{{ record.status }}</td></tr>{% endfor %}</table>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Notes{% endblock %}
+{% block content %}
+<h1>Notes</h1>
+{% if current_user.is_faculty() or current_user.is_admin() %}
+<section class="card"><h2>Upload note</h2><form method="post" action="{{ url_for('notes.upload_note') }}" enctype="multipart/form-data"><label>Title<input name="title"></label><label>Class<select name="classroom_id"><option value="">General</option>{% for classroom in classrooms %}<option value="{{ classroom.id }}">{{ classroom.name }}</option>{% endfor %}</select></label><label>File<input type="file" name="file" accept=".pdf,.docx,.txt" required></label><button>Upload</button></form></section>
+{% endif %}
+<div class="grid">{% for note in notes %}<article class="card"><h2><a href="{{ url_for('notes.view_note', note_id=note.id) }}">{{ note.title }}</a></h2><p>{{ note.summary or 'Summary pending.' }}</p></article>{% else %}<p>No notes available.</p>{% endfor %}</div>
+{% endblock %}

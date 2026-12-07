@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}All Timetables{% endblock %}
+{% block content %}
+<h1>All Timetables</h1><table><tr><th>Day</th><th>Time</th><th>Subject</th><th>Room</th></tr>{% for entry in entries %}<tr><td>{{ entry.day }}</td><td>{{ entry.start_time }}-{{ entry.end_time }}</td><td>{{ entry.subject }}</td><td>{{ entry.room }}</td></tr>{% endfor %}</table>
+{% endblock %}

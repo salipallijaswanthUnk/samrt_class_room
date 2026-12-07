@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Surveys{% endblock %}
+{% block content %}
+<h1>Surveys</h1>{% for survey in surveys %}<article class="card"><h2>{{ survey.title }}</h2>{% if survey.id in completed_ids %}<a href="{{ url_for('survey.survey_results', survey_id=survey.id) }}">Completed</a>{% else %}<a href="{{ url_for('survey.view_survey', survey_id=survey.id) }}">Take survey</a>{% endif %}</article>{% else %}<p>No surveys available.</p>{% endfor %}
+{% endblock %}

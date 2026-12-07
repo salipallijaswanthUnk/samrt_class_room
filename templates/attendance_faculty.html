@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Attendance{% endblock %}
+{% block content %}
+<h1>Attendance</h1><div class="grid">{% for classroom in classrooms %}<article class="card"><h2>{{ classroom.name }}</h2><a href="{{ url_for('attendance.mark_attendance', classroom_id=classroom.id) }}">Mark attendance</a> · <a href="{{ url_for('attendance.attendance_report', classroom_id=classroom.id) }}">Report</a></article>{% else %}<p>Create a class to begin.</p>{% endfor %}</div>
+{% endblock %}

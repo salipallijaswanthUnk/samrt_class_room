@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<div class="grid stats">
+  <div class="card"><h3>Users</h3><strong>{{ total_users }}</strong></div>
+  <div class="card"><h3>Students</h3><strong>{{ total_students }}</strong></div>
+  <div class="card"><h3>Faculty</h3><strong>{{ total_faculty }}</strong></div>
+  <div class="card"><h3>Classes</h3><strong>{{ total_classrooms }}</strong></div>
+  <div class="card"><h3>Notes</h3><strong>{{ total_notes }}</strong></div>
+  <div class="card"><h3>Quiz attempts</h3><strong>{{ total_quizzes_taken }}</strong></div>
+</div>
+<div class="grid">
+  <a class="card" href="{{ url_for('admin.manage_users') }}">Manage users</a>
+  <a class="card" href="{{ url_for('admin.reports') }}">Reports</a>
+  <a class="card" href="{{ url_for('grievance.list_grievances') }}">Grievances</a>
+</div>
+{% endblock %}

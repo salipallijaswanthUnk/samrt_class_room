@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4E5D9A">
+  <title>{% block title %}Smart Classroom{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('core.home') }}" aria-label="Smart Classroom home">
+      <span class="brand-mark">SC</span>
+      <span class="brand-name">Smart Classroom</span>
+    </a>
+    {% if current_user.is_authenticated %}
+      <nav class="tabs" aria-label="Main navigation">
+        <a class="tab" href="{{ url_for('core.dashboard') }}">Dashboard</a>
+        <a class="tab" href="{{ url_for('classroom.list_classrooms') }}">Classes</a>
+        <a class="tab" href="{{ url_for('notes.list_notes') }}">Notes</a>
+        <a class="tab" href="{{ url_for('quiz.list_quizzes') }}">Quizzes</a>
+        <a class="tab" href="{{ url_for('chatbot.chatbot_page') }}">AI Chat</a>
+      </nav>
+      <a class="logout" href="{{ url_for('auth.logout') }}">Logout</a>
+    {% else %}
+      <nav class="tabs" aria-label="Account navigation">
+        <a class="tab" href="{{ url_for('auth.login') }}">Login</a>
+        <a class="tab" href="{{ url_for('auth.register') }}">Register</a>
+      </nav>
+    {% endif %}
+  </header>
+  <main class="page">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ 'success' if category == 'success' else 'error' if category == 'error' else 'info' }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+</body>
+</html>

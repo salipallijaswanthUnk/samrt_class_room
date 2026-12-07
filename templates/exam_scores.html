@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Record Scores{% endblock %}
+{% block content %}
+<h1>{{ exam.name }} - Record Scores</h1><form method="post"><table><tr><th>Student</th><th>Score</th></tr>{% for enrollment in enrollments %}<tr><td>{{ enrollment.student.name }}</td><td><input type="number" step="0.01" name="score_{{ enrollment.student_id }}"></td></tr>{% endfor %}</table><button>Save scores</button></form>
+{% endblock %}

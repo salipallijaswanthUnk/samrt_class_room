@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Report Card{% endblock %}
+{% block content %}
+<h1>Report Card</h1><table><tr><th>Exam</th><th>Score</th></tr>{% for score in scores %}<tr><td>{{ score.exam.name if score.exam else 'Exam' }}</td><td>{{ score.score }}</td></tr>{% else %}<tr><td colspan="2">No scores recorded.</td></tr>{% endfor %}</table>
+{% endblock %}

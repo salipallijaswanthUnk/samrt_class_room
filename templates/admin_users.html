@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+<h1>Manage Users</h1><table><tr><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr>{% for user in users %}<tr><td>{{ user.name }}</td><td>{{ user.email }}</td><td>{{ user.role }}</td><td>{% if user.id != current_user.id %}<form method="post" action="{{ url_for('admin.delete_user', user_id=user.id) }}"><button>Delete</button></form>{% endif %}</td></tr>{% endfor %}</table>
+{% endblock %}

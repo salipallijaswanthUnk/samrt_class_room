@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ survey.title }}{% endblock %}
+{% block content %}
+<h1>{{ survey.title }}</h1><form method="post" action="{{ url_for('survey.submit_survey', survey_id=survey.id) }}">{% for question in questions %}<div class="card"><p>{{ question.question_text }}</p>{% if question.question_type == 'multiple-choice' %}{% for choice in (question.choices or '').split(',') %}<label><input type="radio" name="question_{{ question.id }}" value="{{ choice.strip() }}"> {{ choice.strip() }}</label>{% endfor %}{% else %}<input name="question_{{ question.id }}">{% endif %}</div>{% endfor %}<button>Submit</button></form>
+{% endblock %}

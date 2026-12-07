@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Grievances{% endblock %}
+{% block content %}
+<h1>Grievances</h1><section class="card"><h2>Submit grievance</h2><form method="post" action="{{ url_for('grievance.submit_grievance') }}"><label>Category<input name="category" required></label><label>Description<textarea name="description" required></textarea></label><button>Submit</button></form></section>{% for grievance in grievances %}<article class="card"><h2>{{ grievance.category }}</h2><p>{{ grievance.description }}</p><span>{{ grievance.status }}</span></article>{% endfor %}
+{% endblock %}

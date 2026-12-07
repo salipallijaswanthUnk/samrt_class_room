@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Grievances{% endblock %}
+{% block content %}
+<h1>Grievances</h1>{% for grievance in grievances %}<article class="card"><h2>{{ grievance.category }}</h2><p>{{ grievance.description }}</p>{% if grievance.student %}<p>Student: {{ grievance.student.name }}</p>{% endif %}<form method="post" action="{{ url_for('grievance.update_grievance', grievance_id=grievance.id) }}"><select name="status"><option {% if grievance.status == 'open' %}selected{% endif %}>open</option><option {% if grievance.status == 'in progress' %}selected{% endif %}>in progress</option><option {% if grievance.status == 'resolved' %}selected{% endif %}>resolved</option></select><button>Update</button></form></article>{% else %}<p>No grievances.</p>{% endfor %}
+{% endblock %}

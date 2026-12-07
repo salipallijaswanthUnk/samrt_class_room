@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Exams{% endblock %}
+{% block content %}
+<h1>Exams</h1><section class="card"><h2>Create exam</h2><form method="post" action="{{ url_for('exams.create_exam') }}"><label>Class<select name="classroom_id">{% for classroom in classrooms %}<option value="{{ classroom.id }}">{{ classroom.name }}</option>{% endfor %}</select></label><label>Name<input name="name" required></label><label>Subject<input name="subject" required></label><button>Create</button></form></section>{% for exam in exams %}<article class="card"><h2>{{ exam.name }}</h2><p>{{ exam.subject }}</p><a href="{{ url_for('exams.record_scores', exam_id=exam.id) }}">Record scores</a></article>{% endfor %}
+{% endblock %}

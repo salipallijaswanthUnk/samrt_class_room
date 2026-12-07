@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Progress{% endblock %}
+{% block content %}
+<h1>Learning Progress</h1><div class="card"><h2>Average: {{ avg_score }}%</h2><p>{{ recommendation }}</p><h3>Weak topics</h3><ul>{% for topic in weak_topics %}<li>{{ topic }}</li>{% endfor %}</ul></div>
+{% endblock %}

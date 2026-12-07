@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Circulars{% endblock %}
+{% block content %}
+<h1>Circulars</h1>{% for circular in circulars %}<article class="card"><h2>{{ circular.title }}</h2><p>{{ circular.body }}</p></article>{% else %}<p>No circulars.</p>{% endfor %}
+{% endblock %}

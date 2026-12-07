@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Faculty Dashboard{% endblock %}
+{% block content %}
+<h1>Faculty Dashboard</h1>
+<div class="grid stats">
+  <div class="card"><h3>Classes</h3><strong>{{ classrooms|length }}</strong></div>
+  <div class="card"><h3>Students</h3><strong>{{ student_count }}</strong></div>
+  <div class="card"><h3>Notes</h3><strong>{{ notes_count }}</strong></div>
+</div>
+<div class="grid">
+  <a class="card" href="{{ url_for('attendance.attendance_home') }}">Attendance</a>
+  <a class="card" href="{{ url_for('circulars.list_circulars') }}">Circulars</a>
+  <a class="card" href="{{ url_for('timetable.view_timetable') }}">Timetable</a>
+  <a class="card" href="{{ url_for('exams.list_exams') }}">Exams</a>
+  <a class="card" href="{{ url_for('survey.list_surveys') }}">Surveys</a>
+</div>
+{% endblock %}

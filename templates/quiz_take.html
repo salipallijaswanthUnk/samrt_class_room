@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ quiz.title }}{% endblock %}
+{% block content %}
+<h1>{{ quiz.title }}</h1><form method="post" action="{{ url_for('quiz.submit_quiz', quiz_id=quiz.id) }}"><ol>{% for question in quiz.questions %}<li><p>{{ question.question_text }}</p><label><input type="radio" name="question_{{ question.id }}" value="A" required> {{ question.option_a }}</label><label><input type="radio" name="question_{{ question.id }}" value="B"> {{ question.option_b }}</label><label><input type="radio" name="question_{{ question.id }}" value="C"> {{ question.option_c }}</label><label><input type="radio" name="question_{{ question.id }}" value="D"> {{ question.option_d }}</label></li>{% endfor %}</ol><button>Submit</button></form>
+{% endblock %}

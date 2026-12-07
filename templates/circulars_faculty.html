@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Circulars{% endblock %}
+{% block content %}
+<h1>Circulars</h1><section class="card"><h2>Post circular</h2><form method="post" action="{{ url_for('circulars.create_circular') }}"><label>Title<input name="title" required></label><label>Message<textarea name="body" required></textarea></label><label>Target<select name="target_classroom_id"><option value="">All classrooms</option>{% for classroom in classrooms %}<option value="{{ classroom.id }}">{{ classroom.name }}</option>{% endfor %}</select></label><button>Post</button></form></section>{% for circular in circulars %}<article class="card"><h2>{{ circular.title }}</h2><p>{{ circular.body }}</p></article>{% else %}<p>No circulars.</p>{% endfor %}
+{% endblock %}

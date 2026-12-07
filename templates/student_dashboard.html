@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<h1>Student Dashboard</h1>
+<div class="grid stats">
+  <div class="card"><h3>Classes</h3><strong>{{ classroom_count }}</strong></div>
+  <div class="card"><h3>Average score</h3><strong>{{ avg_score }}%</strong></div>
+  <div class="card"><h3>Attendance</h3><strong>{{ attendance_pct }}%</strong></div>
+</div>
+<div class="grid">
+  <section class="card"><h2>Recent quizzes</h2>{% for attempt in recent_attempts %}<p>{{ attempt.quiz_id }} - {{ attempt.percentage }}%</p>{% else %}<p>No attempts yet.</p>{% endfor %}</section>
+  <section class="card"><h2>Circulars</h2>{% for circular in circulars %}<h3>{{ circular.title }}</h3><p>{{ circular.body }}</p>{% else %}<p>No circulars.</p>{% endfor %}</section>
+</div>
+<div class="grid">
+  <a class="card" href="{{ url_for('attendance.attendance_home') }}">Attendance</a>
+  <a class="card" href="{{ url_for('timetable.view_timetable') }}">Timetable</a>
+  <a class="card" href="{{ url_for('exams.list_exams') }}">Exams</a>
+  <a class="card" href="{{ url_for('survey.list_surveys') }}">Surveys</a>
+  <a class="card" href="{{ url_for('grievance.list_grievances') }}">Grievances</a>
+</div>
+{% endblock %}

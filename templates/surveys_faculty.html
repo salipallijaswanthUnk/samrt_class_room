@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Surveys{% endblock %}
+{% block content %}
+<h1>Surveys</h1><section class="card"><h2>Create survey</h2><form method="post" action="{{ url_for('survey.create_survey') }}"><label>Title<input name="title" required></label><label>Target<select name="target_classroom_id"><option value="">All</option>{% for classroom in classrooms %}<option value="{{ classroom.id }}">{{ classroom.name }}</option>{% endfor %}</select></label>{% for i in range(1,6) %}<label>Question {{ i }}<input name="question_{{ i }}"><select name="question_{{ i }}_type"><option value="text">Text</option><option value="multiple-choice">Multiple choice</option></select><input name="question_{{ i }}_choices" placeholder="Choices, separated by commas"></label>{% endfor %}<button>Create</button></form></section>{% for survey in surveys %}<article class="card"><h2>{{ survey.title }}</h2><a href="{{ url_for('survey.survey_results', survey_id=survey.id) }}">Results</a></article>{% endfor %}
+{% endblock %}

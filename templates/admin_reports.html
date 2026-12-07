@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h1>Reports</h1><div class="grid stats"><div class="card"><h3>Attempts</h3><strong>{{ total_attempts }}</strong></div><div class="card"><h3>Average</h3><strong>{{ avg_score }}%</strong></div><div class="card"><h3>Notes</h3><strong>{{ total_notes }}</strong></div></div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ note.title }}{% endblock %}
+{% block content %}
+<article class="card"><h1>{{ note.title }}</h1><h2>Summary</h2><p>{{ note.summary or 'No summary generated.' }}</p><h2>Key points</h2><ul>{% for point in key_points %}<li>{{ point }}</li>{% endfor %}</ul><h2>Extracted text</h2><pre>{{ note.extracted_text or '' }}</pre></article>
+{% endblock %}

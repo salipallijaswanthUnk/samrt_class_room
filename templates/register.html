@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <h1>Create account</h1>
+  <p class="auth-sub">Set up your student or faculty workspace.</p>
+  <form method="post">
+    <div class="field"><label>Name</label><input name="name" required></div>
+    <div class="field"><label>Email</label><input type="email" name="email" required></div>
+    <div class="field"><label>Password</label><input type="password" name="password" required></div>
+    <div class="field"><label>Role</label><select name="role"><option value="student">Student</option><option value="faculty">Faculty</option></select></div>
+    <button class="btn btn-primary btn-block" type="submit">Register</button>
+  </form>
+  <p class="auth-switch">Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+</section>
+{% endblock %}

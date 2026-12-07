@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Quizzes{% endblock %}
+{% block content %}
+<h1>Quizzes</h1>
+{% if current_user.is_faculty() %}
+<section class="card"><h2>Create quiz</h2><form method="post" action="{{ url_for('quiz.create_quiz') }}"><label>Topic<input name="topic" required></label><label>Difficulty<select name="difficulty"><option>easy</option><option selected>medium</option><option>hard</option></select></label><label>Questions<input type="number" name="num_questions" value="5" min="1" max="20"></label><label>Class<select name="classroom_id"><option value="">General</option>{% for classroom in classrooms %}<option value="{{ classroom.id }}">{{ classroom.name }}</option>{% endfor %}</select></label><button>Create</button></form></section>
+{% endif %}
+<div class="grid">{% for quiz in quizzes %}<article class="card"><h2>{{ quiz.title }}</h2><p>{{ quiz.topic }} · {{ quiz.difficulty }}</p>{% if current_user.is_student() %}{% if quiz.id in attempted_ids %}<a href="{{ url_for('quiz.quiz_result', attempt_id=quiz.id) }}">View</a>{% else %}<a href="{{ url_for('quiz.take_quiz', quiz_id=quiz.id) }}">Take quiz</a>{% endif %}{% endif %}</article>{% else %}<p>No quizzes available.</p>{% endfor %}</div>
+{% endblock %}

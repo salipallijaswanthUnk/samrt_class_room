@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Timetable{% endblock %}
+{% block content %}
+<h1>Timetable</h1>{% if selected_classroom %}<h2>{{ selected_classroom.name }}</h2><form method="post" action="{{ url_for('timetable.add_timetable_entry', classroom_id=selected_classroom.id) }}"><label>Day<select name="day">{% for day in days %}<option>{{ day }}</option>{% endfor %}</select></label><label>Start<input type="time" name="start_time" required></label><label>End<input type="time" name="end_time" required></label><label>Subject<input name="subject" required></label><label>Room<input name="room" required></label><button>Add</button></form>{% endif %}<table><tr><th>Day</th><th>Time</th><th>Subject</th><th>Room</th></tr>{% for entry in entries %}<tr><td>{{ entry.day }}</td><td>{{ entry.start_time }}-{{ entry.end_time }}</td><td>{{ entry.subject }}</td><td>{{ entry.room }}</td></tr>{% endfor %}</table>
+{% endblock %}

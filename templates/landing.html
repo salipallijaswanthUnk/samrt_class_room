@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Smart Classroom{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Modern learning, simplified.</h1>
+  <p>Manage classes, attendance, notes, quizzes, exams, and AI-powered study support.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Get started</a>
+    <a class="btn btn-outline" href="{{ url_for('auth.login') }}">Sign in</a>
+  </div>
+</section>
+<section class="feature-strip" aria-label="Platform features">
+  <article class="card"><h3>Organized classes</h3><p>Join classrooms, share resources, and keep schedules together.</p></article>
+  <article class="card"><h3>Track progress</h3><p>Review attendance, exams, quizzes, and learning insights.</p></article>
+  <article class="card"><h3>AI study support</h3><p>Ask questions and get answers grounded in course notes.</p></article>
+</section>
+{% endblock %}

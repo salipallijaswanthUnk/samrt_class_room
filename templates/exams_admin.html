@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Exams{% endblock %}
+{% block content %}
+<h1>All Exams</h1>{% for exam in exams %}<article class="card"><h2>{{ exam.name }}</h2><p>{{ exam.subject }}</p></article>{% endfor %}
+{% endblock %}

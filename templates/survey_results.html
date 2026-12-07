@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Survey Results{% endblock %}
+{% block content %}
+<h1>{{ survey.title }} - Results</h1>{% for question in questions %}<article class="card"><h2>{{ question.question_text }}</h2>{% for response in responses if response.question_id == question.id %}<p>{{ response.answer_text }}</p>{% endfor %}</article>{% endfor %}
+{% endblock %}
